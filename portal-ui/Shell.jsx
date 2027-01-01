@@ -294,7 +294,7 @@ function Layout({ api, config }) {
         <div className={`flex h-16 flex-none items-center ${compact ? 'justify-center' : 'px-4'}`}><Logo compact={compact} dark={dark} /></div>
         <Navigation groups={config.menu} compact={compact} dark={dark} />
       </aside>
-      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} slotProps={{ paper: { sx: { width: 270, bgcolor: dark ? '#F6226A' : '#fff' } } }}>
+      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} slotProps={{ paper: { sx: { width: 270, bgcolor: dark ? '#002349' : '#fff' } } }}>
         <div className="flex h-16 flex-none items-center justify-between px-4">
           <Logo dark={dark} />
           <button type="button" className={`icon-btn ${dark ? 'text-white' : ''}`} aria-label="Close menu" onClick={() => setMobileOpen(false)}><X size={19} /></button>
