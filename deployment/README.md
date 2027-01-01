@@ -6,7 +6,7 @@ These files deploy AutoWave Clothes to a DigitalOcean Droplet.
 | --- | --- |
 | `nginx/autowave.conf` | Live Nginx hosts for storefront, API, admin, and vendor |
 | `nginx/autowave.local.conf` | Local Nginx sample with `.local` hosts |
-| `systemd/autowave-storefront.service` | Next.js process on port 3000 |
+| `systemd/autowave-storefront.service` | Next.js process on port 3010 |
 | `systemd/autowave-queue.service` | Database queue worker |
 | `systemd/autowave-scheduler.service` | Laravel scheduler |
 | `env/*.example` | Production environment templates. Copy them onto the server and fill secrets |

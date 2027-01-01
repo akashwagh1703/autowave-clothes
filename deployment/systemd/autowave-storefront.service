@@ -8,9 +8,9 @@ User=www-data
 Group=www-data
 WorkingDirectory=/var/www/autowave-clothes/customer-website
 Environment=NODE_ENV=production
-Environment=PORT=3000
+Environment=PORT=3010
 Environment=HOSTNAME=127.0.0.1
-ExecStart=/usr/bin/npm run start -- --hostname 127.0.0.1 --port 3000
+ExecStart=/usr/bin/npm run start -- --hostname 127.0.0.1 --port 3010
 Restart=always
 RestartSec=5
 

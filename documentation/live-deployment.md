@@ -10,8 +10,8 @@ One repository is required. `admin-portal` and `vendor-portal` import `portal-ui
 
 | Host | App | How it is served |
 | --- | --- | --- |
-| `awc.autowave.co.in` | `customer-website` | Nginx proxies to Next.js on `127.0.0.1:3000` |
-| `api-awc.autowave.co.in` | `backend-api` | Nginx + PHP 8.3 FPM |
+| `awc.autowave.co.in` | `customer-website` | Nginx proxies to Next.js on `127.0.0.1:3010` |
+| `api-awc.autowave.co.in` | `backend-api` | Nginx + PHP 8.4 FPM |
 | `admin-awc.autowave.co.in` | `admin-portal` | Static `dist`, `noindex, nofollow` |
 | `vendor-awc.autowave.co.in` | `vendor-portal` | Static `dist`, `noindex, nofollow` |
 
