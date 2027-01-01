@@ -44,4 +44,4 @@ systemctl daemon-reload
 systemctl enable php8.3-fpm nginx autowave-storefront autowave-queue autowave-scheduler
 
 echo "Server packages are installed."
-echo "Copy the files in deployment/env to the app folders, replace example.com, then run deployment/scripts/deploy.sh."
+echo "Copy the files in deployment/env to the app folders, then run deployment/scripts/deploy.sh."

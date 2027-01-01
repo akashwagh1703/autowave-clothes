@@ -25,12 +25,12 @@ Region: Bengaluru (`BLR1`).
 2. Managed PostgreSQL database named `autowave_clothes`.
 3. Spaces bucket for product images and other public media. Enable the CDN if you want image URLs on the Spaces CDN host.
 4. Domain DNS records for four hosts:
-   - Storefront, for example `www.example.com` or the apex domain
-   - API, for example `api.example.com`
-   - Admin, for example `admin.example.com`
-   - Vendor, for example `vendor.example.com`
+   - Storefront: `awc.autowave.co.in`
+   - API: `api-awc.autowave.co.in`
+   - Admin: `admin-awc.autowave.co.in`
+   - Vendor: `vendor-awc.autowave.co.in`
 
-Replace `example.com` with the real domain before go-live.
+Do not change `autowave.co.in`.
 
 ## Server software
 
@@ -60,7 +60,7 @@ Create environment files on the server. Never commit them.
 - `APP_ENV=production`
 - `APP_DEBUG=false`
 - a new `APP_KEY` from `php artisan key:generate`
-- `APP_URL=https://api.example.com`
+- `APP_URL=https://api-awc.autowave.co.in`
 - Managed PostgreSQL host, database, user, password
 - `DB_SSLMODE=require`
 - `FILESYSTEM_DISK=s3`
@@ -72,15 +72,15 @@ Create environment files on the server. Never commit them.
 `customer-website/.env.production`:
 
 ```
-NEXT_PUBLIC_API_URL=https://api.example.com/api/v1
-NEXT_PUBLIC_SITE_URL=https://www.example.com
+NEXT_PUBLIC_API_URL=https://api-awc.autowave.co.in/api/v1
+NEXT_PUBLIC_SITE_URL=https://awc.autowave.co.in
 NEXT_PUBLIC_BRAND_NAME=AutoWave Clothes
 ```
 
 `admin-portal/.env.production` and `vendor-portal/.env.production`:
 
 ```
-VITE_API_URL=https://api.example.com/api/v1
+VITE_API_URL=https://api-awc.autowave.co.in/api/v1
 ```
 
 Vite reads `VITE_API_URL` at build time. Rebuild the portals after changing the API URL.
@@ -135,7 +135,7 @@ Complete these code checks on the server or in `release` before opening the site
 4. Confirm `/api/v1/health` returns database and storage healthy.
 5. In Firebase Authentication, add the production storefront domain, allow India (`IN`) for SMS, and keep Blaze billing enabled for phone OTP.
 6. Save live payment keys in Admin → Payments.
-7. Point payment webhooks at `https://api.example.com`.
+7. Point payment webhooks at `https://api-awc.autowave.co.in`.
 
 ## Deploy order
 

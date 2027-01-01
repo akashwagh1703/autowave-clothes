@@ -15,4 +15,4 @@ These files deploy AutoWave Clothes to a DigitalOcean Droplet.
 
 The live plan is `documentation/live-deployment.md`.
 
-Replace `example.com` in Nginx and env templates before going live. Do not commit filled `.env` files.
+Live hosts are `awc.autowave.co.in`, `api-awc.autowave.co.in`, `admin-awc.autowave.co.in`, and `vendor-awc.autowave.co.in`. Do not change `autowave.co.in`. Do not commit filled `.env` files.

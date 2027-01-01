@@ -44,4 +44,4 @@ nginx -t
 systemctl reload nginx
 
 echo "Deployed $BRANCH."
-echo "Check https://api.example.com/api/v1/health after replacing the domain in Nginx and env files."
+echo "Check https://api-awc.autowave.co.in/api/v1/health"
