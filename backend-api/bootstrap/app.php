@@ -26,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => EnsurePermission::class,
             'vendor.agreement' => EnsureVendorAgreement::class,
         ]);
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
         $middleware->redirectGuestsTo(fn () => null);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })

@@ -1,5 +1,7 @@
 # DigitalOcean deployment plan
 
+The live plan and server files are in `documentation/live-deployment.md` and `deployment/`.
+
 This plan deploys AutoWave Clothes from `https://github.com/akashwagh1703/autowave-clothes.git`.
 
 Use one Git repository. `admin-portal` and `vendor-portal` both import `portal-ui` from the folder next to them.

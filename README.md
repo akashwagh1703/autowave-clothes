@@ -19,7 +19,7 @@ Single-brand nightwear ecommerce platform for women, girls and kids. Selling pri
 - `v1.0` — frozen shipped snapshot
 - `master` — production
 
-See `documentation/digitalocean-deployment.md` for the DigitalOcean plan.
+See `documentation/live-deployment.md` for the live DigitalOcean plan and `deployment/` for the server files.
 
 ## Local development
 

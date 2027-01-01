@@ -1,5 +1,9 @@
 # Deployment Guide
 
+Live hosting uses `documentation/live-deployment.md` and the files in `deployment/`.
+
+Local and simple server notes:
+
 1. Provision PostgreSQL and MinIO.
 2. Create a least-privilege MinIO application key for the Laravel bucket.
 3. Copy `.env.example` files and set production secrets.
