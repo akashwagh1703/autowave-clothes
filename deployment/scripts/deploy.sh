@@ -22,11 +22,16 @@ install -d -o www-data -g www-data \
   "$APP_DIR/backend-api/storage/framework/views" \
   "$APP_DIR/backend-api/bootstrap/cache"
 
+if [ -f "$APP_DIR/deployment/scripts/repair-live-env.sh" ]; then
+  bash "$APP_DIR/deployment/scripts/repair-live-env.sh"
+fi
+
 cd "$APP_DIR/backend-api"
 composer install --no-dev --optimize-autoloader --no-interaction
 if ! grep -Eq '^APP_KEY=base64:.+' .env; then
   php artisan key:generate --force
 fi
+php -r 'require "vendor/autoload.php"; Dotenv\Dotenv::parse((string) file_get_contents(".env"));'
 php artisan migrate --force
 php artisan storage:link || true
 php artisan config:cache
