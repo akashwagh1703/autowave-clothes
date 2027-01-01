@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "../../portal-ui/theme.css";
+@source "../../portal-ui";
