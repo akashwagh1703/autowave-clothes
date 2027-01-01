@@ -5,6 +5,9 @@ const mediaHosts = [
   process.env.NEXT_PUBLIC_MEDIA_CDN_HOST,
 ].filter((hostname): hostname is string => Boolean(hostname));
 
+const mediaProtocol = process.env.NEXT_PUBLIC_MEDIA_PROTOCOL === "http" ? "http" : "https";
+const mediaPort = process.env.NEXT_PUBLIC_MEDIA_PORT;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
@@ -22,7 +25,11 @@ const nextConfig: NextConfig = {
       { protocol: "http", hostname: "localhost", port: "9000" },
       { protocol: "http", hostname: "127.0.0.1", port: "8000" },
       { protocol: "http", hostname: "localhost", port: "8000" },
-      ...mediaHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
+      ...mediaHosts.map((hostname) => ({
+        protocol: mediaProtocol as "http" | "https",
+        hostname,
+        ...(mediaPort ? { port: mediaPort } : {}),
+      })),
     ],
   },
   async headers() {

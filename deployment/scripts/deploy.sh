@@ -24,6 +24,9 @@ install -d -o www-data -g www-data \
 
 cd "$APP_DIR/backend-api"
 composer install --no-dev --optimize-autoloader --no-interaction
+if ! grep -Eq '^APP_KEY=base64:.+' .env; then
+  php artisan key:generate --force
+fi
 php artisan migrate --force
 php artisan storage:link || true
 php artisan config:cache
