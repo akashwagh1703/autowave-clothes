@@ -56,7 +56,7 @@ Do not create Redis. Queue and cache stay on the database.
 3. Run `sudo bash /var/www/autowave-clothes/deployment/scripts/setup-server.sh`.
 4. Copy the env templates and fill production values. Generate `APP_KEY` with `php artisan key:generate`.
 5. In `backend-api/.env` set `APP_ENV=production`, `APP_DEBUG=false`, a generated `APP_KEY`, database credentials, MinIO credentials, and the HTTPS `FRONTEND_*` origins. Point `AWS_ENDPOINT` at `http://127.0.0.1:9000` and `AWS_URL` at the public MinIO address.
-6. In the storefront env set the live API URL, site URL, and the MinIO image host.
+6. In the storefront env set the live API URL, site URL, and the MinIO image host. In the admin env set `VITE_STORE_URL=https://awc.autowave.co.in`.
 7. Confirm Nginx uses `deployment/nginx/autowave.conf` and does not include `autowave.co.in`.
 8. Run `sudo bash /var/www/autowave-clothes/deployment/scripts/deploy.sh`.
 9. Reuse the existing Let's Encrypt certificate for `autowave.co.in` and `*.autowave.co.in`. Do not run Certbot against `autowave.co.in`.

@@ -2,6 +2,7 @@
 
 return [
     'brand' => 'AutoWave Clothes',
+    'customer_url' => env('FRONTEND_CUSTOMER_URL', 'http://localhost:3000'),
     'payments' => [
         'allow_local_sandbox' => (bool) env('PAYMENTS_ALLOW_LOCAL_SANDBOX', false),
         'razorpay_key_id' => env('RAZORPAY_KEY_ID'),

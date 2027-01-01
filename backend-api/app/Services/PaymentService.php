@@ -287,8 +287,7 @@ class PaymentService
         }
 
         $merchantOrderId = $this->phonePeMerchantOrderId($order, $payment);
-        $redirect = rtrim((string) env('FRONTEND_CUSTOMER_URL', 'http://localhost:3000'), '/')
-            . '/checkout/return?order=' . $order->id;
+        $redirect = $this->customerReturnUrl($order);
 
         $response = Http::withHeaders([
             'Authorization' => 'O-Bearer ' . $this->phonePeToken(),
@@ -409,6 +408,12 @@ class PaymentService
         });
     }
 
+    private function customerReturnUrl(Order $order): string
+    {
+        return rtrim((string) config('autowave.customer_url', 'http://localhost:3000'), '/')
+            . '/checkout/return?order=' . $order->id;
+    }
+
     private function phonePeBase(): string
     {
         return $this->config->gateway('phonepe')->mode === 'live'
@@ -456,8 +461,7 @@ class PaymentService
             ];
         }
 
-        $redirect = rtrim((string) env('FRONTEND_CUSTOMER_URL', 'http://localhost:3000'), '/')
-            . '/checkout/return?order=' . $order->id;
+        $redirect = $this->customerReturnUrl($order);
         $payload = [
             'merchantId' => $keys['merchant_id'],
             'merchantTransactionId' => $merchantOrderId,

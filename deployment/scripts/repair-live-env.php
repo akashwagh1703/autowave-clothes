@@ -89,6 +89,16 @@ $get = static function (array $rows, string $key): ?string {
 $minioUser = trim((string) shell_exec('docker exec minio printenv MINIO_ROOT_USER 2>/dev/null'));
 $minioPass = trim((string) shell_exec('docker exec minio printenv MINIO_ROOT_PASSWORD 2>/dev/null'));
 
+$set($fixed, 'APP_URL', 'https://api-awc.autowave.co.in');
+$set($fixed, 'FRONTEND_CUSTOMER_URL', 'https://awc.autowave.co.in');
+$set($fixed, 'FRONTEND_ADMIN_URL', 'https://admin-awc.autowave.co.in');
+$set($fixed, 'FRONTEND_VENDOR_URL', 'https://vendor-awc.autowave.co.in');
+$set($fixed, 'SANCTUM_STATEFUL_DOMAINS', 'awc.autowave.co.in,admin-awc.autowave.co.in,vendor-awc.autowave.co.in');
+$mailFrom = trim((string) $get($fixed, 'MAIL_FROM_ADDRESS'), " \t\"'");
+if ($mailFrom === '' || str_contains($mailFrom, 'example.com') || str_contains($mailFrom, 'autowaveclothes.local')) {
+    $set($fixed, 'MAIL_FROM_ADDRESS', '"care@awc.autowave.co.in"');
+}
+
 $set($fixed, 'FILESYSTEM_DISK', 's3');
 $set($fixed, 'AWS_DEFAULT_REGION', 'us-east-1');
 $set($fixed, 'AWS_BUCKET', 'autowave-clothes');
@@ -163,6 +173,36 @@ $storeSet($storeLines, 'NEXT_PUBLIC_MEDIA_CDN_HOST', '');
 $storeSet($storeLines, 'NEXT_PUBLIC_MEDIA_PROTOCOL', 'http');
 $storeSet($storeLines, 'NEXT_PUBLIC_MEDIA_PORT', '9000');
 file_put_contents($storeEnv, implode("\n", $storeLines)."\n");
+
+$writePortalEnv = static function (string $path, array $values): void {
+    $raw = is_file($path) ? (string) file_get_contents($path) : '';
+    $raw = str_replace(["\r\n", "\r"], "\n", $raw);
+    $lines = $raw === '' ? [] : explode("\n", rtrim($raw, "\n"));
+    foreach ($values as $key => $value) {
+        $found = false;
+        foreach ($lines as $i => $line) {
+            if (str_starts_with($line, $key.'=')) {
+                $lines[$i] = $key.'='.$value;
+                $found = true;
+                break;
+            }
+        }
+        if (! $found) {
+            $lines[] = $key.'='.$value;
+        }
+    }
+    file_put_contents($path, implode("\n", $lines)."\n");
+};
+
+$writePortalEnv('/var/www/autowave-clothes/admin-portal/.env.production', [
+    'VITE_API_URL' => 'https://api-awc.autowave.co.in/api/v1',
+    'VITE_APP_NAME' => 'AutoWave Clothes Admin',
+    'VITE_STORE_URL' => 'https://awc.autowave.co.in',
+]);
+$writePortalEnv('/var/www/autowave-clothes/vendor-portal/.env.production', [
+    'VITE_API_URL' => 'https://api-awc.autowave.co.in/api/v1',
+    'VITE_APP_NAME' => 'AutoWave Clothes Vendor',
+]);
 
 echo "repaired {$apiEnv}\n";
 echo "backup {$backup}\n";

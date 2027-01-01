@@ -192,6 +192,8 @@ class PaymentCheckoutTest extends TestCase
             ], 200),
         ]);
 
+        config(['autowave.customer_url' => 'https://awc.autowave.co.in']);
+
         $placed = $this->postJson(self::API . '/checkout/place', [
             'address_id' => $this->address->id,
             'payment_method' => 'phonepe',
@@ -200,6 +202,12 @@ class PaymentCheckoutTest extends TestCase
         $this->assertSame('pending_payment', $placed->json('data.order.status'));
         $this->assertSame('phonepe', $placed->json('data.payment.provider'));
         $this->assertNotEmpty($placed->json('data.payment.redirect_url'));
+        Http::assertSent(function ($request) use ($placed) {
+            $encoded = $request['request'] ?? '';
+            $payload = json_decode((string) base64_decode((string) $encoded, true), true);
+
+            return ($payload['redirectUrl'] ?? '') === 'https://awc.autowave.co.in/checkout/return?order=' . $placed->json('data.order.id');
+        });
         $this->getJson(self::API . '/orders/' . $placed->json('data.order.id') . '/invoice')->assertNotFound();
     }
 }
