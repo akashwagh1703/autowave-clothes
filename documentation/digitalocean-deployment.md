@@ -10,10 +10,10 @@ Use one Git repository. `admin-portal` and `vendor-portal` both import `portal-u
 | --- | --- |
 | `development` | Day-to-day work and local testing |
 | `release` | Candidate build for a production deploy |
-| `version` | Frozen snapshot of a shipped version |
+| `v1.0` | Frozen snapshot of a shipped version |
 | `master` | Code currently intended for production |
 
-Work on `development`. Merge to `release` when a build is ready. After a successful production deploy, copy that commit to `version` and `master`.
+Work on `development`. Merge to `release` when a build is ready. After a successful production deploy, copy that commit to `v1.0` and `master`.
 
 ## What to create on DigitalOcean
 
@@ -144,11 +144,11 @@ Complete these code checks on the server or in `release` before opening the site
 5. Rebuild the three frontends.
 6. Restart PHP-FPM, the Next.js process, the queue worker, and Nginx.
 7. Check storefront, admin login, vendor login, health, one catalogue page, and one image from Spaces.
-8. Fast-forward `master` and `version` to the deployed commit.
+8. Fast-forward `master` and `v1.0` to the deployed commit.
 
 ## Rollback
 
-Keep the previous release directory or Git commit. To roll back, check out the previous `version` commit, rebuild the frontends, run `php artisan migrate` only if the new release did not add irreversible schema changes, then restart the services.
+Keep the previous release directory or Git commit. To roll back, check out the previous `v1.0` commit, rebuild the frontends, run `php artisan migrate` only if the new release did not add irreversible schema changes, then restart the services.
 
 ## Backups
 
